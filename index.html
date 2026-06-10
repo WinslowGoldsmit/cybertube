@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="theme-color" content="#0a0a0f"/>
+  <meta name="description" content="CyberTube — Ad-free YouTube streaming. Cyberpunk style."/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="CyberTube"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="apple-touch-icon" href="icon-192.png"/>
+  <title>CyberTube // AD_FREE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+<div class="noise"    aria-hidden="true"></div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo" onclick="goHome()" role="button" tabindex="0" aria-label="CyberTube home">
+      <span class="logo-bracket">[</span>
+      <span class="logo-text">CYBER<span class="logo-accent">TUBE</span></span>
+      <span class="logo-bracket">]</span>
+      <span class="logo-tag">// AD_FREE</span>
+    </div>
+    <div class="header-center">
+      <div class="header-search-wrap">
+        <div class="header-search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="search-input" class="search-input"
+                 placeholder="SEARCH //" autocomplete="off" spellcheck="false"
+                 aria-label="Search videos"/>
+          <button class="search-btn" onclick="doSearch()">SCAN</button>
+        </div>
+        <div id="suggestions-box" class="suggestions-box"></div>
+      </div>
+    </div>
+    <div class="header-status">
+      <span class="status-dot"></span>
+      <span class="status-text">LIVE</span>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <p class="hero-eyebrow">// NEURAL_STREAM v2.0</p>
+      <h1 class="hero-title">
+        Watch Without<br/>
+        <span class="glitch" data-text="INTERFERENCE">INTERFERENCE</span>
+      </h1>
+      <p class="hero-sub">Ad-free &nbsp;·&nbsp; Tracker-free &nbsp;·&nbsp; Pure signal</p>
+      <p class="hero-hint">Press <kbd>/</kbd> to search from anywhere</p>
+    </div>
+    <div class="section-header">
+      <span class="section-label">// TRENDING_FEEDS</span>
+      <span class="section-line"></span>
+      <button class="refresh-btn" onclick="loadTrending()" title="Refresh trending">↺</button>
+    </div>
+    <div id="trending-grid" class="video-grid"></div>
+  </section>
+
+  <!-- SEARCH RESULTS -->
+  <section id="view-results" class="view">
+    <div class="back-bar">
+      <button class="back-btn" onclick="goHome()">← HOME</button>
+      <span id="results-label" class="results-label">RESULTS //</span>
+    </div>
+    <div id="results-grid" class="video-grid"></div>
+  </section>
+
+  <!-- PLAYER -->
+  <section id="view-player" class="view">
+    <div class="back-bar">
+      <button class="back-btn" onclick="goBack()">← BACK</button>
+      <span class="results-label">NOW_PLAYING //</span>
+    </div>
+    <div class="player-layout">
+
+      <div class="player-left">
+        <div class="player-wrap">
+          <div class="player-border-fx" aria-hidden="true"></div>
+          <video id="video-player" class="video-el" controls playsinline preload="metadata">
+            Your browser does not support HTML5 video.
+          </video>
+          <div id="player-loading" class="player-loading">
+            <div class="loader"></div>
+            <span>DECRYPTING_STREAM...</span>
+          </div>
+        </div>
+
+        <div class="video-info">
+          <h2 id="video-title" class="video-title">—</h2>
+          <div class="video-meta">
+            <button id="channel-link" class="meta-channel-btn">
+              <span id="video-channel"></span>
+            </button>
+            <span class="meta-sep">//</span>
+            <span id="video-views"></span>
+            <span class="meta-sep">//</span>
+            <span id="video-date"></span>
+          </div>
+          <p id="video-desc" class="video-desc collapsed"></p>
+          <button class="desc-toggle" onclick="toggleDesc()">SHOW_MORE ▾</button>
+        </div>
+      </div>
+
+      <div class="player-right">
+        <div class="section-header">
+          <span class="section-label">// RELATED_SIGNALS</span>
+        </div>
+        <div id="related-grid" class="related-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANNEL VIEW -->
+  <section id="view-channel" class="view">
+    <div class="back-bar">
+      <button class="back-btn" onclick="goBack()">← BACK</button>
+      <span class="results-label">CHANNEL //</span>
+    </div>
+    <div class="channel-header">
+      <div class="channel-avatar" id="channel-avatar-display">CH</div>
+      <div>
+        <h2 id="channel-name-display" class="channel-name">—</h2>
+        <p id="channel-subs" class="channel-subs"></p>
+      </div>
+    </div>
+    <div class="section-header" style="margin-top:20px">
+      <span class="section-label">// UPLOADS</span>
+      <span class="section-line"></span>
+    </div>
+    <div id="channel-grid" class="video-grid"></div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  CYBERTUBE // PIPED_API // NO_ADS // NO_TRACKING // PRESS_/ _TO_SEARCH
+</footer>
+
+<!-- TOAST -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

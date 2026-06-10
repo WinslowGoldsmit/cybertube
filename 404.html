@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="refresh" content="3;url=/" />
+  <title>404 — SIGNAL_LOST // CyberTube</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0a0a0f;color:#c8d6e5;font-family:'Share Tech Mono',monospace;
+         min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+         padding:20px}
+    .scanlines{position:fixed;inset:0;pointer-events:none;z-index:9;
+      background:repeating-linear-gradient(to bottom,transparent 0,transparent 3px,rgba(0,0,0,0.08) 3px,rgba(0,0,0,0.08) 4px)}
+    h1{font-family:'Orbitron',monospace;font-size:clamp(3rem,12vw,7rem);font-weight:900;
+       color:#ff006e;text-shadow:0 0 30px rgba(255,0,110,0.5);letter-spacing:0.1em;margin-bottom:16px}
+    p{font-size:0.85rem;color:#4a5a6e;letter-spacing:0.1em;margin-bottom:8px}
+    .redirect{color:#00f5ff;font-size:0.7rem;letter-spacing:0.12em;margin-top:24px}
+    a{color:#00f5ff;text-decoration:none}
+    a:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div>
+    <p style="color:#ff006e;font-size:0.65rem;letter-spacing:0.2em;margin-bottom:12px">// ERROR_404</p>
+    <h1>SIGNAL<br/>LOST</h1>
+    <p>The page you're looking for doesn't exist.</p>
+    <p class="redirect">Redirecting to base in 3s... or <a href="/">return now →</a></p>
+  </div>
+</body>
+</html>
